@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация о пользователе</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@0.21.1/dist/axios.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="user-styles.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <button class="back-button" >
+                    <i class="fas fa-arrow-left"></i> Назад
+                </button>
+                <h1>Информация о пользователе</h1>
+                <div style="width: 100px;"></div>
+            </div>
+
+            <!-- User Info -->
+            <div class="user-info">
+                
+            </div>
+
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Загрузка...
+            </div>
+
+            <div class="error">
+                <i class="fas fa-exclamation-triangle"></i> 
+            </div>
+
+            <div class="not-found">
+                <i class="fas fa-user-times"></i> Пользователь не найден
+            </div>
+        </div>
+
+        <!-- Edit User Modal -->
+        <transition name="fade">
+            <div class="modal-overlay">
+                <div class="modal">
+                    <h2>Редактировать пользователя</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="first_name">Имя *</label>
+                            <input 
+                                type="text" 
+                                id="first_name" 
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="last_name">Фамилия *</label>
+                            <input 
+                                type="text" 
+                                id="last_name" 
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Пол *</label>
+                            <select id="gender" required>
+                                <option value="">Выберите пол</option>
+                                <option value="Мужской">Мужской</option>
+                                <option value="Женский">Женский</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Возраст *</label>
+                            <input 
+                                type="number" 
+                                id="age" 
+                                min="1" 
+                                max="120" 
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Телефон *</label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Электронная почта *</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Адрес проживания *</label>
+                            <input 
+                                type="text" 
+                                id="address" 
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="salary">Заработная плата *</label>
+                            <input 
+                                type="number" 
+                                id="salary" 
+                                min="0" 
+                                step="0.01" 
+                                required
+                            >
+                        </div>
+                        <div class="modal-buttons">
+                            <button type="button" class="btn btn-secondary">
+                                Отмена
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                Сохранить
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </transition>
+    </div>
+
+    
+    <!-- Логика страницы пользователя -->
+    <script>
+      
+    </script>
+</body>
+</html>
